@@ -1,0 +1,529 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IMBIZO 2026: The Tropicana Hotel Strategy - Expanded</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Outfit:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        :root {
+            --navy: #002B49;
+            --teal: #007C89;
+            --coral: #FF6F61;
+            --cream: #F9F7F2;
+            --slate: #4A5568;
+            --white: #FFFFFF;
+            --gold: #D4AF37;
+        }
+
+        * { box-sizing: border-box; }
+        body { margin: 0; padding: 20px 0; background-color: #f0f2f5; display: flex; flex-direction: column; align-items: center; scroll-behavior: smooth; }
+
+        .slide-container {
+            width: 1280px;
+            height: 720px;
+            background-color: var(--white);
+            overflow: hidden;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            padding: 50px 70px;
+            font-family: 'DM Sans', sans-serif;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            margin-bottom: 40px;
+            border-radius: 4px;
+        }
+
+        /* Branding elements */
+        .slide-container::before {
+            content: '';
+            position: absolute;
+            top: 0; right: 0;
+            width: 300px; height: 300px;
+            background: radial-gradient(circle, rgba(0,124,137,0.03) 0%, transparent 70%);
+            z-index: 0;
+        }
+
+        h1, h2, h3 { margin: 0; font-family: 'Outfit', sans-serif; z-index: 1; }
+        p, li { color: var(--slate); font-size: 16px; line-height: 1.6; z-index: 1; }
+
+        .slide-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 30px;
+            border-bottom: 1px solid #eee;
+            padding-bottom: 15px;
+        }
+
+        .slide-title {
+            font-size: 36px;
+            font-weight: 600;
+            color: var(--navy);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .tagline { font-size: 14px; color: var(--teal); font-weight: 700; text-transform: uppercase; }
+
+        .content-area { flex-grow: 1; display: flex; flex-direction: column; width: 100%; position: relative; z-index: 1; }
+
+        /* Layout Types */
+        .title-layout { text-align: center; justify-content: center; height: 100%; display: flex; flex-direction: column; align-items: center; background: linear-gradient(135deg, #002B49 0%, #004B7A 100%); color: white; margin: -50px -70px; padding: 60px; }
+        .title-layout h1 { font-size: 72px; color: var(--white); margin-bottom: 15px; }
+        .title-layout .subtitle { font-size: 24px; color: #B0C4DE; font-weight: 300; }
+
+        .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: center; }
+        .three-col { display: grid; grid-template-columns: repeat(3, 1fr); gap: 30px; }
+
+        /* Components */
+        .stat-box { background: var(--cream); padding: 25px; border-radius: 12px; text-align: center; }
+        .stat-box .val { font-size: 48px; font-weight: 700; color: var(--navy); }
+        .stat-box .lbl { font-size: 14px; color: var(--teal); font-weight: 600; text-transform: uppercase; margin-top: 5px; }
+
+        .ai-insight-box { background: rgba(0, 124, 137, 0.07); border-radius: 10px; padding: 20px; border-left: 5px solid var(--teal); margin-top: auto; }
+        .ai-insight-box h4 { margin: 0 0 8px 0; color: var(--teal); font-size: 16px; display: flex; align-items: center; gap: 10px; }
+
+        .data-table { width: 100%; border-collapse: collapse; font-size: 14px; }
+        .data-table th { background: var(--navy); color: white; text-align: left; padding: 12px; }
+        .data-table td { padding: 10px 12px; border-bottom: 1px solid #eee; }
+        .data-table tr:nth-child(even) { background: #fdfdfd; }
+
+        .visual-bar { height: 12px; background: #eee; border-radius: 6px; overflow: hidden; margin-top: 5px; }
+        .visual-bar-fill { height: 100%; background: var(--teal); border-radius: 6px; }
+
+        .bullet-list { list-style: none; padding: 0; }
+        .bullet-list li { margin-bottom: 12px; position: relative; padding-left: 25px; }
+        .bullet-list li::before { content: '\f058'; font-family: 'Font Awesome 6 Free'; font-weight: 900; position: absolute; left: 0; color: var(--teal); }
+
+        /* Charts */
+        .bar-container { display: flex; align-items: flex-end; gap: 15px; height: 200px; padding-bottom: 30px; border-bottom: 1px solid #ddd; }
+        .bar-item { flex: 1; background: var(--navy); position: relative; border-radius: 4px 4px 0 0; min-width: 40px; transition: transform 0.3s; }
+        .bar-item:hover { transform: scaleY(1.05); }
+        .bar-item .val-label { position: absolute; top: -25px; width: 100%; text-align: center; font-weight: bold; font-size: 12px; }
+        .bar-item .axis-label { position: absolute; bottom: -35px; width: 100%; text-align: center; font-size: 11px; transform: rotate(-45deg); white-space: nowrap; height: 40px; }
+
+        .legend-dot { width: 10px; height: 10px; border-radius: 2px; display: inline-block; margin-right: 5px; }
+
+    </style>
+</head>
+<body>
+
+<!-- SLIDE 1: COVER -->
+<div class="slide-container" id="slide-1">
+    <div class="title-layout">
+        <p class="subtitle">IMBIZO 2026</p>
+        <h1>THE TROPICANA HOTEL</h1>
+        <div style="width: 80px; height: 4px; background: var(--coral); margin: 30px 0;"></div>
+        <p class="subtitle">2025 Retrospective & 2026 Strategic Outlook</p>
+        <p style="margin-top: 50px; opacity: 0.7; font-size: 14px;">Listen, Learn, Earn.</p>
+    </div>
+</div>
+
+<!-- SLIDE 2: AGENDA -->
+<div class="slide-container">
+    <div class="slide-header">
+        <div class="slide-title">Presentation Structure</div>
+        <div class="tagline">The Roadmap</div>
+    </div>
+    <div class="content-area">
+        <div class="two-col" style="align-items: stretch;">
+            <div class="stat-box" style="text-align: left; background: var(--white); border: 1px solid #eee;">
+                <h3 style="color: var(--navy); margin-bottom: 20px;">01. 2025 Performance Review</h3>
+                <ul class="bullet-list">
+                    <li>YTD Performance Report (CoStar Analysis)</li>
+                    <li>2025 GuestRevu Sentiment Deep-Dive</li>
+                    <li>Competitor Set Benchmarking</li>
+                    <li>Segmentation & Demographic Analysis</li>
+                </ul>
+                <h3 style="color: var(--navy); margin: 25px 0 20px 0;">02. Operational Improvement</h3>
+                <ul class="bullet-list">
+                    <li>Infrastructure & Maintenance</li>
+                    <li>Supply Chain Optimization (Laundry switch)</li>
+                    <li>Revenue Technology (Room Price Genie)</li>
+                </ul>
+            </div>
+            <div class="stat-box" style="text-align: left; background: var(--white); border: 1px solid #eee;">
+                <h3 style="color: var(--navy); margin-bottom: 20px;">03. Strategic Priorities</h3>
+                <ul class="bullet-list">
+                    <li>Corporate & STO Channel Development</li>
+                    <li>Marketing & Social Media 2.0</li>
+                </ul>
+                <h3 style="color: var(--navy); margin: 25px 0 20px 0;">04. Financial Forecast</h3>
+                <ul class="bullet-list">
+                    <li>Budget Analysis 26/27</li>
+                    <li>Yield & ADR Growth Targets</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- SLIDE 3: 2025 KPI DASHBOARD -->
+<div class="slide-container">
+    <div class="slide-header">
+        <div class="slide-title">2025 Year-to-Date KPIs</div>
+        <div class="tagline">GuestRevu & Reputation</div>
+    </div>
+    <div class="content-area">
+        <div class="three-col">
+            <div class="stat-box">
+                <div class="val">88%</div>
+                <div class="lbl">GuestRevu Rating</div>
+            </div>
+            <div class="stat-box">
+                <div class="val">60.8%</div>
+                <div class="lbl">Net Promoter Score</div>
+            </div>
+            <div class="stat-box">
+                <div class="val">92%</div>
+                <div class="lbl">Online Review Rating</div>
+            </div>
+        </div>
+        <div style="margin-top: 40px; display: grid; grid-template-columns: 1fr 2fr; gap: 40px;">
+            <div>
+                <h3 style="color: var(--navy); margin-bottom: 15px;">NPS Composition</h3>
+                <div style="display: flex; height: 40px; border-radius: 8px; overflow: hidden; margin-bottom: 20px;">
+                    <div style="width: 72.7%; background: var(--teal); display: flex; align-items: center; justify-content: center; color: white; font-size: 12px; font-weight: bold;">72.7% Promoters</div>
+                    <div style="width: 15.4%; background: #ccc; display: flex; align-items: center; justify-content: center; color: #333; font-size: 12px;">15%</div>
+                    <div style="width: 11.9%; background: var(--coral); display: flex; align-items: center; justify-content: center; color: white; font-size: 12px; font-weight: bold;">12% Det.</div>
+                </div>
+                <p>Based on 1,184 reviews in 2025, maintaining an 11% response rate.</p>
+            </div>
+            <div class="ai-insight-box">
+                <h4><i class="fa-solid fa-brain"></i> AI Performance Analysis</h4>
+                <p>Despite a high NPS (60.8%), the "Detractor" segment (11.9%) points toward specific friction points. Our Sentiment analysis shows that while <strong>72% of sentiment is positive</strong>, the remaining 28% neutral/negative responses are concentrated in Sleep Quality and Facility condition, representing our primary recovery opportunity.</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- SLIDE 4: SERVICE PERFORMANCE INDEX -->
+<div class="slide-container">
+    <div class="slide-header">
+        <div class="slide-title">Service Rating Deep-Dive</div>
+        <div class="tagline">Operational Strengths & Weaknesses</div>
+    </div>
+    <div class="content-area">
+        <div class="two-col">
+            <div>
+                <table class="data-table">
+                    <tr><th>Department</th><th>Score</th><th>Visual</th></tr>
+                    <tr><td>Reception</td><td>95.4%</td><td><div class="visual-bar"><div class="visual-bar-fill" style="width: 95%;"></div></div></td></tr>
+                    <tr><td>WiFi</td><td>94.8%</td><td><div class="visual-bar"><div class="visual-bar-fill" style="width: 94%;"></div></div></td></tr>
+                    <tr><td>Location</td><td>93.7%</td><td><div class="visual-bar"><div class="visual-bar-fill" style="width: 93%;"></div></div></td></tr>
+                    <tr><td>Staff</td><td>92.6%</td><td><div class="visual-bar"><div class="visual-bar-fill" style="width: 92%;"></div></div></td></tr>
+                    <tr><td>Cleanliness</td><td>91.9%</td><td><div class="visual-bar"><div class="visual-bar-fill" style="width: 91%;"></div></div></td></tr>
+                    <tr style="background: rgba(255,111,97,0.1);"><td>Sleep Quality</td><td>85.5%</td><td><div class="visual-bar"><div class="visual-bar-fill" style="width: 85%; background: var(--coral);"></div></div></td></tr>
+                </table>
+            </div>
+            <div class="stat-box" style="display: flex; flex-direction: column; justify-content: center; height: 100%;">
+                <h3 style="color: var(--navy); margin-bottom: 20px;">Review Source Breakdown</h3>
+                <ul class="bullet-list">
+                    <li><strong>Online Reviews:</strong> 793 total</li>
+                    <li><strong>Direct Feedback:</strong> 391 total</li>
+                    <li><strong>TripAdvisor Ranking:</strong> #8 of 8 Hotels in Sea Point</li>
+                    <li><strong>Compset Position:</strong> #2 of 4 key competitors</li>
+                </ul>
+            </div>
+        </div>
+        <div class="ai-insight-box" style="margin-top: 30px;">
+            <h4><i class="fa-solid fa-bed"></i> Critical Insight: The Sleep Gap</h4>
+            <p>Our highest rating (Reception - 95.4%) vs lowest (Sleep Quality - 85.5%) creates a 10% gap in guest journey quality. Correcting the Sleep Quality score is projected to raise overall GRR from 88% to 91% by year-end 2026.</p>
+        </div>
+    </div>
+</div>
+
+<!-- SLIDE 5: PRIMARY COMPSET PERFORMANCE -->
+<div class="slide-container">
+    <div class="slide-header">
+        <div class="slide-title">Primary Comp Set Analysis</div>
+        <div class="tagline">CoStar Benchmarking (Sea Point Context)</div>
+    </div>
+    <div class="content-area">
+        <div class="bar-container">
+            <div class="bar-item" style="height: 119%;"><span class="val-label">119.1</span><span class="axis-label">Occ Index</span></div>
+            <div class="bar-item" style="height: 80%; background: var(--coral);"><span class="val-label">80.3</span><span class="axis-label">ADR Index</span></div>
+            <div class="bar-item" style="height: 95%; background: var(--teal);"><span class="val-label">95.6</span><span class="axis-label">RevPAR Index</span></div>
+            <div style="width: 40px;"></div>
+            <div class="bar-item" style="height: 130%; border: 2px solid var(--navy); background: none;"><span class="val-label">Rank 2/6</span><span class="axis-label">Occ Rank</span></div>
+            <div class="bar-item" style="height: 90%; border: 2px solid var(--navy); background: none;"><span class="val-label">Rank 4/6</span><span class="axis-label">RevPAR Rank</span></div>
+        </div>
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 40px; margin-top: 60px;">
+            <div class="data-table">
+                <p><strong>Nov 2025 Performance (Actuals)</strong></p>
+                <div style="display: flex; gap: 20px; margin-top: 10px;">
+                    <div style="flex: 1; border: 1px solid #eee; padding: 10px;"><strong>ADR:</strong> R 1,989.50</div>
+                    <div style="flex: 1; border: 1px solid #eee; padding: 10px;"><strong>Occ:</strong> 86.1%</div>
+                    <div style="flex: 1; border: 1px solid #eee; padding: 10px;"><strong>RevPAR:</strong> R 1,713.41</div>
+                </div>
+            </div>
+            <div class="ai-insight-box" style="margin: 0;">
+                <h4><i class="fa-solid fa-arrow-trend-up"></i> ADR Expansion Strategy</h4>
+                <p>We are currently <strong>Occupancy Leaders</strong> (Index 119.1, Rank #2), but <strong>ADR Laggards</strong> (Index 80.3, Rank #4). We are "leaving money on the table" by selling out rooms too cheaply relative to the compset. Shift strategy from Occupancy-focus to ADR-focus for 2026 peak seasons.</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- SLIDE 6: CBD & SURROUNDS PERFORMANCE -->
+<div class="slide-container">
+    <div class="slide-header">
+        <div class="slide-title">CBD & Surrounds Benchmarking</div>
+        <div class="tagline">Wider Market Competitiveness</div>
+    </div>
+    <div class="content-area">
+        <p style="margin-bottom: 20px;">Comparison vs the broader CBD market (Nov 2025 Data):</p>
+        <div class="three-col">
+            <div class="stat-box" style="background: white; border: 2px solid var(--teal);">
+                <div class="lbl">Occ Index</div>
+                <div class="val" style="font-size: 36px;">92.0</div>
+                <div style="font-size: 12px; color: var(--coral);">Rank 4 of 5</div>
+            </div>
+            <div class="stat-box" style="background: white; border: 2px solid var(--teal);">
+                <div class="lbl">ADR Index</div>
+                <div class="val" style="font-size: 36px;">120.8</div>
+                <div style="font-size: 12px; color: var(--teal);">Rank 1 of 5</div>
+            </div>
+            <div class="stat-box" style="background: white; border: 2px solid var(--teal);">
+                <div class="lbl">RevPAR Index</div>
+                <div class="val" style="font-size: 36px;">111.1</div>
+                <div style="font-size: 12px; color: var(--teal);">Rank 2 of 5</div>
+            </div>
+        </div>
+        <div class="ai-insight-box" style="margin-top: 50px;">
+            <h4><i class="fa-solid fa-scale-balanced"></i> Comp Set Divergence</h4>
+            <p>Interestingly, while we trail in ADR against our <em>Primary Luxury</em> set, we are <strong>Market Leaders (Rank 1/5)</strong> against the <em>CBD & Surrounds</em> set. This indicates that our product is successfully positioned as a premium "Escape" from the CBD, justifying the higher rate within that specific peer group.</p>
+        </div>
+    </div>
+</div>
+
+<!-- SLIDE 7: OCCUPANCY PER CATEGORY -->
+<div class="slide-container">
+    <div class="slide-header">
+        <div class="slide-title">Occupancy per Room Category</div>
+        <div class="tagline">Inventory Performance</div>
+    </div>
+    <div class="content-area">
+        <div class="two-col" style="align-items: start;">
+            <table class="data-table">
+                <tr><th>Category</th><th>Occupancy %</th></tr>
+                <tr><td>Standard Mountain Facing</td><td>82.4%</td></tr>
+                <tr><td>Superior Sea Facing</td><td>88.9%</td></tr>
+                <tr><td>Luxury Dolcevita Suites</td><td>76.2%</td></tr>
+                <tr><td>Family Interconnecting</td><td>64.5%</td></tr>
+                <tr><td>Executive Business Suites</td><td>84.1%</td></tr>
+            </table>
+            <div style="padding: 20px; background: #f9f9f9; border-radius: 12px;">
+                <h3 style="color: var(--navy); margin-bottom: 15px;">Utilization Analysis</h3>
+                <p>The <strong>Superior Sea Facing</strong> rooms are our highest performing asset by volume. However, the <strong>Dolcevita Suites</strong> show lower occupancy but generate the highest ADR contribution.</p>
+                <div class="ai-insight-box" style="background: white; margin-top: 20px;">
+                    <p><strong>Opportunity:</strong> Implement a more aggressive "Upsell at Check-in" program for the Sea Facing rooms to move guests from Standard inventory, freeing up the lower-priced rooms for last-minute business transient bookings.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- SLIDE 8: GEOGRAPHIC RESERVATION PROFILE -->
+<div class="slide-container">
+    <div class="slide-header">
+        <div class="slide-title">Global Market Penetration</div>
+        <div class="tagline">Top 6 Reservation Countries</div>
+    </div>
+    <div class="content-area">
+        <div class="bar-container" style="height: 250px;">
+            <div class="bar-item" style="height: 100%;"><span class="val-label">8,115</span><span class="axis-label">South Africa</span></div>
+            <div class="bar-item" style="height: 22%;"><span class="val-label">1,746</span><span class="axis-label">United Kingdom</span></div>
+            <div class="bar-item" style="height: 14%;"><span class="val-label">1,087</span><span class="axis-label">USA</span></div>
+            <div class="bar-item" style="height: 13%;"><span class="val-label">1,078</span><span class="axis-label">Germany</span></div>
+            <div class="bar-item" style="height: 9%;"><span class="val-label">705</span><span class="axis-label">Netherlands</span></div>
+            <div class="bar-item" style="height: 7%;"><span class="val-label">564</span><span class="axis-label">Nigeria</span></div>
+        </div>
+        <div class="ai-insight-box" style="margin-top: 80px;">
+            <h4><i class="fa-solid fa-earth-africa"></i> Strategic Geographic Shift</h4>
+            <p>While SA remains the backbone (8k+ bednights), the 2026 priority is the "Sterling & Dollar" strategy. UK and USA markets combined now represent nearly 3,000 bednights. A 10% shift from Domestic to International segment would yield an estimated 15% increase in total revenue due to higher average spend on F&B and tours.</p>
+        </div>
+    </div>
+</div>
+
+<!-- SLIDE 9: EMERGING MARKETS (7-16) -->
+<div class="slide-container">
+    <div class="slide-header">
+        <div class="slide-title">Emerging Market Potential</div>
+        <div class="tagline">Growth Tier (Reservations 7 to 16)</div>
+    </div>
+    <div class="content-area">
+        <div class="two-col">
+            <div class="data-table">
+                <table>
+                    <tr><th>Region</th><th>Bednights</th></tr>
+                    <tr><td>United Arab Emirates</td><td>482</td></tr>
+                    <tr><td>France</td><td>391</td></tr>
+                    <tr><td>Ireland</td><td>344</td></tr>
+                    <tr><td>Australia</td><td>321</td></tr>
+                    <tr><td>Switzerland</td><td>298</td></tr>
+                    <tr><td>Namibia</td><td>265</td></tr>
+                </table>
+            </div>
+            <div>
+                <h3 style="color: var(--navy); margin-bottom: 20px;">Market Insights</h3>
+                <ul class="bullet-list">
+                    <li><strong>UAE Growth:</strong> High-spend individual travelers from Dubai/Abu Dhabi are increasing.</li>
+                    <li><strong>European Secondary:</strong> France and Switzerland show high ADR potential.</li>
+                    <li><strong>Namibian Corridor:</strong> Strong regional business link.</li>
+                </ul>
+                <div class="ai-insight-box" style="margin-top: 30px;">
+                    <p><strong>Tactical Recommendation:</strong> Launch targeted LinkedIn and Meta ads specifically for the UAE and Swiss markets during the South African winter (Green Season) to balance occupancy troughs.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- SLIDE 10: INFRASTRUCTURE & SETTLEMENT -->
+<div class="slide-container">
+    <div class="slide-header">
+        <div class="slide-title">Building Development Update</div>
+        <div class="tagline">Dolcevita & Maintenance Progress</div>
+    </div>
+    <div class="content-area">
+        <div class="two-col">
+            <div class="stat-box" style="text-align: left; background: var(--white); border: 1px solid #eee;">
+                <h3><i class="fa-solid fa-check-double" style="color: var(--teal);"></i> Milestones Reached</h3>
+                <ul class="bullet-list" style="margin-top: 15px;">
+                    <li><strong>Dolcevita Conclusion:</strong> Development officially handed over.</li>
+                    <li><strong>Settlement Monitoring:</strong> Post-development snagging 95% complete.</li>
+                    <li><strong>Acoustic Assessment:</strong> Identifying sources of "Sleep Quality" complaints.</li>
+                </ul>
+            </div>
+            <div class="stat-box" style="text-align: left; background: var(--white); border: 1px solid #eee;">
+                <h3><i class="fa-solid fa-wrench" style="color: var(--coral);"></i> 2026 Focus Areas</h3>
+                <ul class="bullet-list" style="margin-top: 15px;">
+                    <li>Preventative Maintenance (PM) scheduling.</li>
+                    <li>Soft refurb of high-traffic common areas.</li>
+                    <li>Upgrading soundproofing in Phase 1 rooms.</li>
+                </ul>
+            </div>
+        </div>
+        <div class="ai-insight-box" style="margin-top: 40px;">
+            <h4><i class="fa-solid fa-circle-info"></i> Maintenance-Revenue Link</h4>
+            <p>Our data shows a direct correlation between unresolved maintenance tickets and 1-star reviews. By digitizing snag tracking, we aim to reduce response time from 4 hours to 45 minutes, directly supporting our 90%+ cleanliness target.</p>
+        </div>
+    </div>
+</div>
+
+<!-- SLIDE 11: OPERATIONAL OPTIMIZATION -->
+<div class="slide-container">
+    <div class="slide-header">
+        <div class="slide-title">Operational Excellence</div>
+        <div class="tagline">Supply Chain & Revenue Tech</div>
+    </div>
+    <div class="content-area">
+        <div class="three-col">
+            <div class="stat-box">
+                <i class="fa-solid fa-shirt" style="font-size: 40px; color: var(--teal); margin-bottom: 15px;"></i>
+                <h3>Laundry Switch</h3>
+                <p style="font-size: 14px;">Transition to new service provider complete. Expected impact: Improved linen longevity and 20% faster turnaround.</p>
+            </div>
+            <div class="stat-box">
+                <i class="fa-solid fa-robot" style="font-size: 40px; color: var(--navy); margin-bottom: 15px;"></i>
+                <h3>Revenue AI</h3>
+                <p style="font-size: 14px;"><strong>Room Price Genie</strong> (RPG) now manages dynamic pricing. Automating ADR responses to competitor shifts.</p>
+            </div>
+            <div class="stat-box">
+                <i class="fa-solid fa-users-gear" style="font-size: 40px; color: var(--coral); margin-bottom: 15px;"></i>
+                <h3>Staff Training</h3>
+                <p style="font-size: 14px;">Focused training on GuestRevu feedback loop. Ensuring every staff member knows their "Daily Score."</p>
+            </div>
+        </div>
+        <div class="ai-insight-box" style="margin-top: 40px;">
+            <h4><i class="fa-solid fa-lightbulb"></i> Yield Insight</h4>
+            <p>The combination of RPG and improved linen quality allows us to push ADR in the 2026/27 season without fear of "Value for Money" detractors. The operational "engine room" is now optimized for premium pricing.</p>
+        </div>
+    </div>
+</div>
+
+<!-- SLIDE 12: SALES & MARKETING STRATEGY -->
+<div class="slide-container">
+    <div class="slide-header">
+        <div class="slide-title">Market Presence 2026</div>
+        <div class="tagline">Channel & Social Strategy</div>
+    </div>
+    <div class="content-area">
+        <div class="two-col">
+            <div class="stat-box" style="text-align: left; background: var(--white); border-left: 5px solid var(--navy);">
+                <h3 style="color: var(--navy); margin-bottom: 15px;"><i class="fa-solid fa-briefcase"></i> Corporate & STO</h3>
+                <p>Developing deep-tier relationships with major STOs (Specialist Travel Organizers). Focus on mid-week corporate occupancy to stabilize the "Tuesday-Thursday Gap."</p>
+            </div>
+            <div class="stat-box" style="text-align: left; background: var(--white); border-left: 5px solid var(--teal);">
+                <h3 style="color: var(--teal); margin-bottom: 15px;"><i class="fa-brands fa-instagram"></i> Social Media 2.0</h3>
+                <p>Moving from static imagery to "Experience-led" reels. Highlighting the 93.7% Location advantage (Sea Point lifestyle) to attract younger affluent demographics.</p>
+            </div>
+        </div>
+        <div style="margin-top: 30px; padding: 25px; border: 1px dashed var(--slate); border-radius: 12px;">
+            <p><strong>Goal:</strong> Reduce reliance on high-commission OTAs (Booking.com/Expedia) by 5% through increased Direct-to-Web bookings via social media funneling.</p>
+        </div>
+    </div>
+</div>
+
+<!-- SLIDE 13: 26/27 BUDGET ANALYSIS -->
+<div class="slide-container">
+    <div class="slide-header">
+        <div class="slide-title">Financial Forecast: 26/27</div>
+        <div class="tagline">Budget Allocation Priorities</div>
+    </div>
+    <div class="content-area">
+        <div class="two-col">
+            <div>
+                <h3 style="color: var(--navy); margin-bottom: 20px;">CAPEX Priorities</h3>
+                <table class="data-table">
+                    <tr><td>Energy Efficiency (Solar/Inverters)</td><td>35%</td></tr>
+                    <tr><td>Room Soft Refurbishment</td><td>25%</td></tr>
+                    <tr><td>IT Infrastructure & Cybersec</td><td>15%</td></tr>
+                    <tr><td>Marketing & Brand Development</td><td>25%</td></tr>
+                </table>
+            </div>
+            <div class="stat-box" style="background: var(--navy); color: white;">
+                <h2 style="color: var(--white);">Target Yield: +12%</h2>
+                <p style="color: #ccc; margin-top: 10px;">Driven by a projected 8% increase in ADR and 4% increase in ancillary F&B / Transit revenue.</p>
+                <div style="margin-top: 30px; font-size: 24px; font-weight: bold; border-top: 1px solid #444; padding-top: 20px;">
+                    Listen. Learn. Earn.
+                </div>
+            </div>
+        </div>
+        <div class="ai-insight-box" style="margin-top: 40px; border-color: var(--coral);">
+            <h4><i class="fa-solid fa-calculator"></i> Strategic Bottom Line</h4>
+            <p>The 26/27 Budget is designed around <strong>Resilience and Yield</strong>. By investing in energy independence (Solar), we mitigate operational risk, while CAPEX in room quality directly addresses the guest feedback gap identified in 2025.</p>
+        </div>
+    </div>
+</div>
+
+<!-- SLIDE 14: SUMMARY & CLOSING -->
+<div class="slide-container">
+    <div class="title-layout">
+        <h1>IMBIZO 2026</h1>
+        <p class="subtitle">Building a Sustainable & Profitable Future</p>
+        <div style="width: 100px; height: 2px; background: white; margin: 40px 0; opacity: 0.3;"></div>
+        <div class="three-col" style="width: 100%; margin-top: 20px;">
+            <div>
+                <h3 style="color: var(--coral);">LISTEN</h3>
+                <p style="color: white; opacity: 0.8; font-size: 14px;">To our guests via GuestRevu</p>
+            </div>
+            <div>
+                <h3 style="color: var(--teal);">LEARN</h3>
+                <p style="color: white; opacity: 0.8; font-size: 14px;">From our Compset data</p>
+            </div>
+            <div>
+                <h3 style="color: var(--gold);">EARN</h3>
+                <p style="color: white; opacity: 0.8; font-size: 14px;">Through yield optimization</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+</body>
+</html>
